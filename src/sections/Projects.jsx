@@ -1,22 +1,39 @@
-import ProjectCard from "../components/ProjectCard"
+import Section, { EntryHeader, Highlights } from "../components/Section"
 import { projects } from "../data/projects"
+
+const linkClass =
+  "font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-5xl px-4 py-16">
-      <p className="text-xs font-semibold tracking-[0.25em] text-neutral-500">
-        WHAT I'VE BUILT
-      </p>
-      <h2 className="mt-2 text-3xl font-bold text-neutral-900">Projects</h2>
-      <p className="mt-2 text-neutral-600">
-        Selected projects focusing on real integrations and clean architecture.
-      </p>
-
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+    <Section id="projects" title="Projects">
+      <div className="divide-y divide-line">
+        {projects.map((p) => (
+          <article key={p.title} className="py-10 first:pt-0 last:pb-0">
+            <EntryHeader title={p.title} date={p.date} />
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies">
+              {p.tech.map((t) => (
+                <li key={t} className="rounded bg-panel px-2 py-0.5 text-[0.8125rem] text-muted">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <Highlights items={p.highlights} />
+            <div className="mt-4 flex gap-5 text-sm">
+              {p.links?.demo && (
+                <a href={p.links.demo} target="_blank" rel="noreferrer" className={linkClass}>
+                  Live demo
+                </a>
+              )}
+              {p.links?.github && (
+                <a href={p.links.github} target="_blank" rel="noreferrer" className={linkClass}>
+                  Source code
+                </a>
+              )}
+            </div>
+          </article>
         ))}
       </div>
-    </section>
+    </Section>
   )
 }

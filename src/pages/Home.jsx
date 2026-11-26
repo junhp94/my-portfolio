@@ -1,33 +1,25 @@
 import Navbar from "../components/Navbar"
 import Hero from "../components/Hero"
-import About from "../sections/About"
+import Experience from "../sections/Experience"
 import Projects from "../sections/Projects"
+import Skills from "../sections/Skills"
+import Education from "../sections/Education"
 import Contact from "../sections/Contact"
 import Footer from "../components/Footer"
 
 export default function Home() {
   return (
-    <div className="min-h-screen text-neutral-900">
-      <div className="bg-[#eef2f6]">
-        <Navbar />
+    <div className="min-h-screen bg-white text-ink">
+      <Navbar />
+      <main>
         <Hero />
-      </div>
-
-      <div className="bg-white">
-        <About />
-      </div>
-
-      <div className="bg-[#eef2f6]">
+        <Experience />
         <Projects />
-      </div>
-
-      <div className="bg-white">
+        <Skills />
+        <Education />
         <Contact />
-      </div>
-
-      <div className="bg-[#eef2f6]">
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </div>
   )
 }

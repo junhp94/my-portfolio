@@ -1,25 +1,24 @@
 export const projects = [
   {
     title: "RegiSpot",
-    date: "Feb 2026",
+    date: "Nov 2026",
     tech: [
-      "React",
+      "React 19",
       "Node.js",
-      "AWS Lambda",
-      "API Gateway",
-      "DynamoDB",
-      "AWS Cognito",
-      "AWS SAM",
+      "Express",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "GitHub Actions",
     ],
     highlights: [
-      "Built a full-stack sports session signup platform for badminton groups, featuring group creation, invite-code joining, and role-based access for owners and members.",
-      "Designed a serverless REST API with 12+ Lambda functions deployed via AWS SAM, backed by a single-table DynamoDB schema.",
-      "Implemented session scheduling with sport-specific fields (match format, skill level, court count) and real-time signup tracking with capacity enforcement.",
-      "Secured all endpoints with AWS Cognito JWT authentication and CORS-compliant API Gateway responses.",
+      "Architected and deployed a full-stack group session registration app, migrating from AWS to a $0/month stack on GitHub Pages, Render, and Neon PostgreSQL.",
+      "Prevented race conditions under concurrent signups using atomic SQL conditional updates and composite primary keys, with waitlists, recurring weekly schedules, and guest registration.",
+      "Built custom JWT authentication (bcrypt, HS256) and role-based group access with crypto.randomInt 6-digit invite codes and per-group nicknames.",
+      "Automated CI/CD via GitHub Actions, running PostgreSQL integration tests and scheduled /health keep-warm pings.",
     ],
     links: {
       github: "https://github.com/junhp94/RegiSpot",
-      demo: "https://d3drhebc0ddq5m.cloudfront.net/",
+      demo: "https://junhp94.github.io/RegiSpot/",
     },
   },
   {
